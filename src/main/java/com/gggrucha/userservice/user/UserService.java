@@ -9,28 +9,30 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class UserService {
     private final UserRepository userRepository;
+    private final UserMapper userMapper;
 
-    public User getByEmail(String email) {
-        return userRepository.getByEmail(email)
-                .orElseThrow(() -> new UserNotFoundException("User with email: " + email + " not found"));
+    public UserDTO getByEmail(String email) {
+        return userMapper.userToDTO(userRepository.getByEmail(email)
+                .orElseThrow(() -> new UserNotFoundException("User with email: " + email + " not found")));
     }
 
-    public User create(User user) {
+    public UserDTO create(CreateUserRequest createUserRequest) {
+        User user = userMapper.createUserRequestToUser(createUserRequest);
         if (userRepository.getByEmail(user.getEmail()).isPresent()) {
             throw new UserAlreadyExistsException("User with email: " + user.getEmail() + " already exists");
         }
-        return userRepository.create(user);
+        return userMapper.userToDTO(userRepository.create(user));
     }
 
-    public User update(User updatedUser) {
-        User user = userRepository.getByEmail(updatedUser.getEmail())
-                .orElseThrow(() -> new UserNotFoundException("User with email: " + updatedUser.getEmail() + " not found"));
-        user.updateInfo(updatedUser);
-        return user;
+    public UserDTO update(String email, UserDTO updatedUserDTO) {
+        User user = userRepository.getByEmail(email)
+                .orElseThrow(() -> new UserNotFoundException("User with email: " + updatedUserDTO.email() + " not found"));
+        user.updateInfo(userMapper.dtoToUser(updatedUserDTO));
+        return userMapper.userToDTO(user);
     }
 
-    public void delete(User userToDelete) {
-        User user = getByEmail(userToDelete.getEmail());
+    public void delete(UserDTO userDTOtoDelete) {
+        User user = userMapper.dtoToUser(getByEmail(userDTOtoDelete.email()));
         userRepository.delete(user);
     }
 }

@@ -11,23 +11,24 @@ public class UserController {
     private final UserService userService;
 
     @GetMapping("/{email}")
-    public User getByEmail(@PathVariable String email) {
+    public UserDTO getByEmail(@PathVariable String email) {
         return userService.getByEmail(email);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public User create(@RequestBody User newUser) {
-        return userService.create(newUser);
+    public UserDTO create(@RequestBody CreateUserRequest createUserRequest) {
+        return userService.create(createUserRequest);
     }
 
-    @PutMapping
-    public User update(@RequestBody User user) {
-        return userService.update(user);
+    @PutMapping("/{email}")
+    @ResponseStatus(HttpStatus.CREATED)
+    public UserDTO update(@PathVariable String email, @RequestBody UserDTO userDTO) {
+        return userService.update(email, userDTO);
     }
 
     @DeleteMapping
-    public void delete(@RequestBody User user) {
-        userService.delete(user);
+    public void delete(@RequestBody UserDTO userDTO) {
+        userService.delete(userDTO);
     }
 }
