@@ -22,12 +22,12 @@ public class UserController {
     }
 
     @PutMapping("/{email}")
-    @ResponseStatus(HttpStatus.CREATED)
     public UserDTO update(@PathVariable String email, @RequestBody UserDTO userDTO) {
         return userService.update(email, userDTO);
     }
 
     @DeleteMapping
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@RequestBody UserDTO userDTO) {
         userService.delete(userDTO);
     }

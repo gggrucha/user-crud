@@ -14,10 +14,10 @@ public class User {
     private String password;
 
     public void updateInfo(User updatedUser) {
-        if (updatedUser.getUsername()!=null) {
+        if (updatedUser.getUsername() != null) {
             username = updatedUser.getUsername();
         }
-        if (updatedUser.getPassword()!=null) {
+        if (updatedUser.getPassword() != null) {
             password = updatedUser.getPassword();
         }
     }

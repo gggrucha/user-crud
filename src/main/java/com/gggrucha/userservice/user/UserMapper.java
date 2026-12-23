@@ -4,7 +4,7 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface UserMapper {
-    User dtoToUser(UserDTO userDTO);
-    UserDTO userToDTO(User user);
-    User createUserRequestToUser(CreateUserRequest createUserRequest);
+    User toUser(UserDTO userDTO);
+    UserDTO toDTO(User user);
+    User toUser(CreateUserRequest createUserRequest);
 }
