@@ -12,27 +12,27 @@ public class UserService {
     private final UserMapper userMapper;
 
     public UserDTO getByEmail(String email) {
-        return userMapper.userToDTO(userRepository.getByEmail(email)
+        return userMapper.toDTO(userRepository.getByEmail(email)
                 .orElseThrow(() -> new UserNotFoundException("User with email: " + email + " not found")));
     }
 
     public UserDTO create(CreateUserRequest createUserRequest) {
-        User user = userMapper.createUserRequestToUser(createUserRequest);
+        User user = userMapper.toUser(createUserRequest);
         if (userRepository.getByEmail(user.getEmail()).isPresent()) {
             throw new UserAlreadyExistsException("User with email: " + user.getEmail() + " already exists");
         }
-        return userMapper.userToDTO(userRepository.create(user));
+        return userMapper.toDTO(userRepository.create(user));
     }
 
     public UserDTO update(String email, UserDTO updatedUserDTO) {
         User user = userRepository.getByEmail(email)
                 .orElseThrow(() -> new UserNotFoundException("User with email: " + updatedUserDTO.email() + " not found"));
-        user.updateInfo(userMapper.dtoToUser(updatedUserDTO));
-        return userMapper.userToDTO(user);
+        user.updateInfo(userMapper.toUser(updatedUserDTO));
+        return userMapper.toDTO(user);
     }
 
     public void delete(UserDTO userDTOtoDelete) {
-        User user = userMapper.dtoToUser(getByEmail(userDTOtoDelete.email()));
+        User user = userMapper.toUser(getByEmail(userDTOtoDelete.email()));
         userRepository.delete(user);
     }
 }
